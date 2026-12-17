@@ -1,6 +1,17 @@
+# Secrets
 .env
 .env.*
+
+# Runtime data created by the agent and UI. Never commit.
 audit.jsonl
+approvals.json
+approvals.json.tmp
+approver_config.json
+output/
+evals/eval_audit.jsonl
+
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store

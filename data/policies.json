@@ -2,6 +2,194 @@
   {
     "doc_id": "POL-01",
     "title": "Eligibility & Backlog Policy",
-    "summary": "Sample placement policy record for testing."
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "1.1",
+        "heading": "Minimum CGPA",
+        "text": "Students must have a minimum CGPA of 6.5 to register for any campus drive. The college minimum of 6.5 applies even when a company sets a lower cut-off, so a student below 6.5 CGPA may not register. No one, including placement cell staff, can override this minimum for an individual student."
+      },
+      {
+        "section": "1.2",
+        "heading": "Active backlogs",
+        "text": "A maximum of 2 active backlogs are allowed at the time of registration. Students with more than 2 active backlogs cannot register."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-02",
+    "title": "Resume Policy",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "2.1",
+        "heading": "Resume upload deadline",
+        "text": "Resumes must be uploaded to the placement portal in PDF format at least 24 hours before the drive registration deadline."
+      },
+      {
+        "section": "2.2",
+        "heading": "Resume length and file size",
+        "text": "The resume must be one page long and the PDF file size must not exceed 2 MB."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-03",
+    "title": "Drive Registration & Withdrawal",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "3.1",
+        "heading": "Registration closing time",
+        "text": "Drive registration closes at 6 PM on the stated closing day. Late registration is not allowed for any reason, including travel or train delays."
+      },
+      {
+        "section": "3.2",
+        "heading": "Withdrawal window",
+        "text": "A registered student may withdraw up to 48 hours before a drive. A withdrawal later than 48 hours before the drive is treated as a no-show."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-04",
+    "title": "Offer Tiers",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "4.1",
+        "heading": "Tier salary ranges",
+        "text": "Tier A offers are above 12 LPA. Tier B offers are 6 to 12 LPA salary range. Tier C offers are below 6 LPA."
+      },
+      {
+        "section": "4.2",
+        "heading": "Applying after an offer",
+        "text": "A student who holds a Tier B or Tier C offer may apply only to Tier A drives. A student holding a Tier A offer may not apply to further drives."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-05",
+    "title": "Drive Day Conduct",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "5.1",
+        "heading": "Reporting time",
+        "text": "Students must report at least 30 minutes before the scheduled drive time."
+      },
+      {
+        "section": "5.2",
+        "heading": "College ID card",
+        "text": "Students without a valid college ID card are not permitted to enter the drive venue."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-06",
+    "title": "No-show Penalties",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "6.1",
+        "heading": "Definition and first no-show",
+        "text": "A no-show is a registered student who does not attend the drive or withdraws later than the allowed withdrawal window. After a first no-show the student is barred from the next 1 drive."
+      },
+      {
+        "section": "6.2",
+        "heading": "Second no-show",
+        "text": "After a second no-show the student's placement portal access is suspended. The student may contest the suspension through the grievance process."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-07",
+    "title": "Offer Acceptance",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "7.1",
+        "heading": "Decision window",
+        "text": "Students must accept or reject an offer letter within 3 working days of receiving it."
+      },
+      {
+        "section": "7.2",
+        "heading": "Accept then reject",
+        "text": "A student who accepts an offer and later rejects it is debarred from all further drives, including Tier A drives."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-08",
+    "title": "Pre-placement Offers & Internships",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "8.1",
+        "heading": "Pre-placement offers",
+        "text": "A student who holds a pre-placement offer (PPO) is not eligible to attend further campus drives."
+      },
+      {
+        "section": "8.2",
+        "heading": "Internship duration",
+        "text": "An internship counts toward eligibility only if it lasts at least 2 months. Stipend amount does not change this rule."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-09",
+    "title": "Documents & Verification",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "9.1",
+        "heading": "Original documents on drive day",
+        "text": "On drive day students must carry the originals of their 10th marksheet, 12th marksheet, latest semester grade sheet and college ID card."
+      },
+      {
+        "section": "9.2",
+        "heading": "Resume verification",
+        "text": "If the CGPA on a student's resume differs from the university record, the student is disqualified from that drive."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-10",
+    "title": "Grievances",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "10.1",
+        "heading": "Raising a grievance",
+        "text": "A grievance must be emailed to the placement cell within 2 working days of the event it concerns, including contesting a portal suspension."
+      },
+      {
+        "section": "10.2",
+        "heading": "Escalation",
+        "text": "Grievances not resolved by the placement coordinator are handled by the Placement Officer, whose decision is final."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-02-2024",
+    "title": "Resume Policy (old)",
+    "version": "2024-25",
+    "status": "superseded",
+    "sections": [
+      {
+        "section": "2.1",
+        "heading": "Resume upload deadline",
+        "text": "Resumes must be uploaded in PDF format at least 72 hours before the drive registration deadline."
+      }
+    ]
   }
 ]

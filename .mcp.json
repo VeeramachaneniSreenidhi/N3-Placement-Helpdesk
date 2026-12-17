@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "n3-helpdesk": {
+      "command": "python",
+      "args": ["-m", "src.mcp_tools.server"]
+    }
+  }
+}

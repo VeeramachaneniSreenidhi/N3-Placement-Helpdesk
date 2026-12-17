@@ -3,6 +3,64 @@
     "drive_id": "DRV-01",
     "company": "Sample Corp",
     "role": "Associate Software Engineer",
-    "status": "Upcoming"
+    "role_type": "software",
+    "tier": "B",
+    "min_cgpa": 6.5,
+    "registration_closes": "2027-01-08",
+    "drive_date": "2027-01-15",
+    "rounds": [
+      "Online aptitude test",
+      "Coding test (2 problems)",
+      "Technical interview",
+      "HR interview"
+    ],
+    "skills": [
+      "Data structures",
+      "Java or Python",
+      "SQL basics",
+      "Problem solving"
+    ]
+  },
+  {
+    "drive_id": "DRV-02",
+    "company": "DataWorks Analytics",
+    "role": "Data Analyst",
+    "role_type": "data",
+    "tier": "C",
+    "min_cgpa": 6.5,
+    "registration_closes": "2027-01-20",
+    "drive_date": "2027-01-27",
+    "rounds": [
+      "Online aptitude test",
+      "SQL and Excel test",
+      "Case study interview"
+    ],
+    "skills": [
+      "SQL",
+      "Excel",
+      "Statistics basics",
+      "Data visualisation"
+    ]
+  },
+  {
+    "drive_id": "DRV-03",
+    "company": "CloudNine Systems",
+    "role": "Cloud Support Engineer",
+    "role_type": "cloud",
+    "tier": "A",
+    "min_cgpa": 7.0,
+    "registration_closes": "2027-02-03",
+    "drive_date": "2027-02-10",
+    "rounds": [
+      "Online test",
+      "Networking and Linux interview",
+      "Managerial interview"
+    ],
+    "skills": [
+      "Linux",
+      "Networking basics",
+      "Cloud fundamentals",
+      "Communication"
+    ]
   }
 ]

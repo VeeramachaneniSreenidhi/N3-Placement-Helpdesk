@@ -8,8 +8,11 @@ Read `spec.md` first. This repository implements the **Placement Helpdesk** agen
 - `CLAUDE.md` — Repository conventions and instructions for Claude Code.
 - `data/policies.json` — Sample placement policy documents.
 - `data/drives.json` — Sample company drive records.
-- `src/mcp_tools/` — MCP tool implementations (`search_policy`, `get_drive`, `make_prep_plan`, `save_plan`).
-- `evals/` — 35-case evaluation dataset (30 answerable + 5 unanswerable) and runner script.
+- `src/tools.py` — Pure tool logic (`search_policy`, `get_drive`, `make_prep_plan`, `save_plan`, `answer_question`).
+- `src/mcp_tools/server.py` — MCP server `n3-helpdesk` that exposes the tools to Claude (no approve tool).
+- `src/approval.py`, `src/audit.py` — Approval gate (Placement Officer + PIN) and audit log.
+- `app.py` — Streamlit UI.
+- `evals/` — 30-case evaluation dataset, `run_evals.py` runner and `results.md` table.
 - `audit.jsonl` — Append-only audit log (gitignored).
 
 ## Coding & Agent Rules
