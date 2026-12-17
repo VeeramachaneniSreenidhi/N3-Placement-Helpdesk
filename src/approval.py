@@ -206,6 +206,24 @@ def _approver_config() -> tuple[str, str] | None:
     return None
 
 
+def approver_matches(name: str, pin: str) -> bool:
+    """True if name and PIN match the configured approver. Does not log.
+
+    Used by the UI to show "signed in" / "not the approver" as you type.
+    The real gate is still verify_approver, which logs refused attempts.
+    """
+    config = _approver_config()
+    if config is None or not name or not pin:
+        return False
+    allowed_name, allowed_hash = config
+    return (name.strip().casefold() == allowed_name.casefold()
+            and hmac.compare_digest(pin_hash(pin), allowed_hash))
+
+
+def approver_configured() -> bool:
+    return _approver_config() is not None
+
+
 def verify_approver(
     name: str, pin: str, audit_path: Path | str = DEFAULT_AUDIT_PATH
 ) -> None:

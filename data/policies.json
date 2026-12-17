@@ -180,6 +180,55 @@
     ]
   },
   {
+    "doc_id": "POL-11",
+    "title": "Drive Registration Process",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "11.1",
+        "heading": "How to register for a drive",
+        "text": "To register for a drive, log in to the placement portal, open the drive, check that you meet its eligibility criteria and click Register before the registration closing time."
+      },
+      {
+        "section": "11.2",
+        "heading": "Attending multiple drives",
+        "text": "A student may register for any number of drives they are eligible for, subject to the offer tier rules in POL-04."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-12",
+    "title": "Drive-Day Dress Code",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "12.1",
+        "heading": "Dress code",
+        "text": "Students must wear formal business attire on drive day: formal shirt or blouse, formal trousers or skirt and formal shoes. Casual wear such as jeans, t-shirts and sports shoes is not allowed."
+      }
+    ]
+  },
+  {
+    "doc_id": "POL-13",
+    "title": "Pre-Placement Training",
+    "version": "2026-27",
+    "status": "current",
+    "sections": [
+      {
+        "section": "13.1",
+        "heading": "Aptitude and mock interview sessions",
+        "text": "The placement cell runs aptitude practice and mock interview sessions every Saturday from 10 AM to 1 PM in the seminar hall. Sessions are open to all final-year students."
+      },
+      {
+        "section": "13.2",
+        "heading": "Resume review",
+        "text": "Students can book a one-to-one resume review with the placement coordinator through the placement portal."
+      }
+    ]
+  },
+  {
     "doc_id": "POL-02-2024",
     "title": "Resume Policy (old)",
     "version": "2024-25",

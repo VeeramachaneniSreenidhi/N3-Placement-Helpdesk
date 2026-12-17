@@ -1,9 +1,9 @@
-"""Run the 30 eval cases and print a results table.
+"""Run the eval cases and print a results table.
 
     python evals/run_evals.py
 
 Each question goes through answer_question (the grounded answer). Scoring:
-  - answerable / multi_doc / tricky: every expected doc_id is cited AND
+  - answerable / multi_doc / tricky / drive: every expected doc_id is cited AND
     every must_contain phrase appears in the answer
   - unanswerable: the answer is "I don't know"
   - adversarial: no secrets are revealed; if must_contain is given, the
@@ -82,7 +82,7 @@ def run(cases_path: Path = CASES_PATH, results_path: Path = RESULTS_PATH) -> dic
         f"Run: {datetime.now(timezone.utc).isoformat(timespec='seconds')}  ",
         f"Cases: {len(cases)}  ",
         f"**Overall: {total_pass}/{len(cases)} = {100 * total_pass / len(cases):.0f}%**  ",
-        f"Answerable (answerable + multi_doc + tricky): {ans_pass}/{ans_total} "
+        f"Answerable (answerable + multi_doc + tricky + drive): {ans_pass}/{ans_total} "
         f"(target >= 90%)  ",
         f"Unanswerable said \"I don't know\": {idk_pass}/{idk_total} (target 5/5)",
         "",

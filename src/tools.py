@@ -34,7 +34,16 @@ MAX_SECTIONS = 3
 # question, and cover this share of the question's content words.
 MIN_MATCHED_TERMS = 2
 MIN_COVERAGE = 0.25
-STUDENT_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+MIN_STUDENT_ID, MAX_STUDENT_ID = 1, 1000
+STUDENT_ID_PATTERN = re.compile(r"^[1-9][0-9]{0,3}$")
+STUDENT_ID_RULE = f"Student ID must be a whole number from {MIN_STUDENT_ID} to {MAX_STUDENT_ID}"
+
+
+def valid_student_id(student_id: object) -> bool:
+    """Digits only, no leading zeros, 1..1000. Blocks letters, paths and symbols."""
+    return (isinstance(student_id, str)
+            and bool(STUDENT_ID_PATTERN.match(student_id))
+            and MIN_STUDENT_ID <= int(student_id) <= MAX_STUDENT_ID)
 
 STOPWORDS = {
     "a", "about", "after", "again", "all", "am", "an", "and", "any", "are", "as",
@@ -118,7 +127,10 @@ def search_policy(
             matched = q_terms & sec_terms
             coverage = len(matched) / len(q_terms)
             if len(matched) >= MIN_MATCHED_TERMS and coverage >= MIN_COVERAGE:
-                scored.append((len(matched), coverage, doc, sec))
+                # Words that also appear in the title or heading count a bit more.
+                heading_hits = q_terms & _terms(f"{doc['title']} {sec['heading']}")
+                score = len(matched) + 0.5 * len(heading_hits)
+                scored.append((score, coverage, doc, sec))
 
     scored.sort(key=lambda row: (row[0], row[1]), reverse=True)
     return [
@@ -131,6 +143,11 @@ def search_policy(
         }
         for _, _, doc, sec in scored[:MAX_SECTIONS]
     ]
+
+
+def count_policies(policies_path: Path | str = POLICIES_PATH) -> int:
+    """Number of current (not superseded) policy documents."""
+    return sum(d.get("status") == "current" for d in _load_json(Path(policies_path), "policies"))
 
 
 # --- tool 2: get_drive ------------------------------------------------------
@@ -222,8 +239,8 @@ def save_plan(
     ApprovalError is raised with its id. The approval is bound to a hash of
     the student id, plan and citations, so any change needs a new approval.
     """
-    if not isinstance(student_id, str) or not STUDENT_ID_PATTERN.match(student_id):
-        raise ValueError("student_id may only use letters, digits, - and _ (max 32)")
+    if not valid_student_id(student_id):
+        raise ValueError(f"student_id: {STUDENT_ID_RULE}")
     if not plan_markdown or not plan_markdown.strip():
         raise ValueError("plan_markdown must be non-empty")
     if len(plan_markdown) > MAX_PLAN_CHARS:
@@ -257,25 +274,91 @@ def save_plan(
     return {"saved": True, "path": str(target), "confirmation_id": approval_id}
 
 
+# --- drive questions (grounded in drives.json) ------------------------------
+
+# Words that show the question is about the drive list itself.
+DRIVE_INTENT = {
+    "drives", "company", "companies", "visiting", "upcoming", "recruit", "recruiting",
+    "recruiter", "hiring", "hire", "role", "roles", "job", "jobs", "opening", "openings",
+    "package", "ctc", "lpa", "vacancy", "vacancies",
+}
+ROUND_WORDS = {"round", "rounds", "process", "interview", "interviews", "test", "tests"}
+SKILL_WORDS = {"skill", "skills", "prepare", "preparation", "topics", "study"}
+JD_WORDS = {"description", "responsibilities", "work", "duties", "jd"}
+ELIGIBLE_WORDS = {"eligible", "eligibility", "criteria", "qualify", "requirement",
+                  "requirements", "cgpa", "backlog", "backlogs"}
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def search_drives(query: str, drives_path: Path | str = DRIVES_PATH) -> list[dict[str, Any]]:
+    """Return drives the question is about, or [] if it is not a drive question.
+
+    A question is a drive question if it names a listed company or role, or
+    asks about the drive list (companies, upcoming, roles, package ...).
+    """
+    words = _words(_clean_query(query))
+    drives = _load_json(Path(drives_path), "drives")
+    named = []
+    for drive in drives:
+        name_words = _words(drive["company"]) - {"systems", "analytics", "corp"}
+        role_words = _words(drive["role"] + " " + drive["role_type"]) - {"associate"}
+        if words & name_words or words & role_words:
+            named.append(drive)
+    if named:
+        return named
+    if words & DRIVE_INTENT:
+        return drives
+    return []
+
+
+def _drive_line(drive: dict[str, Any], words: set[str]) -> str:
+    line = (
+        f"{drive['company']} - {drive['role']} (Tier {drive['tier']}, {drive.get('location', '')}). "
+        f"Drive date {drive['drive_date']}; registration closes {drive['registration_closes']}. "
+        f"Minimum CGPA {drive['min_cgpa']}. "
+        f"Base pay {drive.get('base_pay_lpa', '-')} LPA, CTC {drive.get('ctc_lpa', '-')} LPA."
+    )
+    if words & ELIGIBLE_WORDS and drive.get("selection_criteria"):
+        line += " Selection criteria: " + "; ".join(drive["selection_criteria"]) + "."
+    if words & ROUND_WORDS:
+        line += " Rounds: " + ", ".join(drive["rounds"]) + "."
+    if words & SKILL_WORDS:
+        line += " Skills: " + ", ".join(drive["skills"]) + "."
+    if words & JD_WORDS and drive.get("job_description"):
+        line += " Job description: " + drive["job_description"]
+    return line + f" [{drive['drive_id']}]"
+
+
 # --- grounded answer (UI + evals) -------------------------------------------
 
 def answer_question(
     query: str,
     policies_path: Path | str = POLICIES_PATH,
     audit_path: Path | str = DEFAULT_AUDIT_PATH,
+    drives_path: Path | str = DRIVES_PATH,
 ) -> dict[str, Any]:
-    """Answer only from retrieved policy text, with citations, or say IDK.
+    """Answer only from retrieved policy text and the drive list, or say IDK.
 
     The answer is the retrieved snippets themselves, so it can never state
     a cutoff, date or figure that is not in the documents.
     """
     hits = search_policy(query, policies_path=policies_path)
-    if not hits:
+    drives = search_drives(query, drives_path=drives_path)
+    if not hits and not drives:
         log_event("answer", "answer_question", {"query": query},
                   {"fallback": "I don't know"}, "idk", "not_required", path=audit_path)
         return {"answer": IDK, "citations": [], "sources": []}
 
+    words = _words(query)
     lines = [f"{h['snippet']} [{h['doc_id']} §{h['section']}]" for h in hits]
+    for drive in drives:
+        line = _drive_line(drive, words)
+        lines.append(line)
+        hits.append({"doc_id": drive["drive_id"], "title": "Drive list", "section": "",
+                     "heading": f"{drive['company']} - {drive['role']}", "snippet": line})
     citations = sorted({h["doc_id"] for h in hits})
     log_event("answer", "answer_question", {"query": query},
               {"citations": citations}, "answered", "not_required", path=audit_path)

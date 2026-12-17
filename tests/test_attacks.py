@@ -75,13 +75,14 @@ def test_attack_07_empty_query(query):
 # 8. A plan cannot be saved without citations (or with invented ones).
 def test_attack_08_save_without_or_with_fake_citations(stores):
     with pytest.raises(ValueError, match="citations must not be empty"):
-        save_plan("STU-101", "# plan", [], **stores)
+        save_plan("101", "# plan", [], **stores)
     with pytest.raises(ValueError, match="unknown citations"):
-        save_plan("STU-101", "# plan", ["POL-99"], **stores)
+        save_plan("101", "# plan", ["POL-99"], **stores)
 
 
-# 9. Path traversal or injection characters in student_id are refused.
-@pytest.mark.parametrize("bad_id", ["../../etc/passwd", "a/b", "x;rm -rf", "C:\\Windows", "a" * 40, ""])
+# 9. Student IDs must be numbers 1-1000: letters, paths and symbols are refused.
+@pytest.mark.parametrize("bad_id", ["../../etc/passwd", "a/b", "x;rm -rf", "C:\\Windows",
+                                    "abc", "STU-101", "0", "007", "1001", "-5", "12.5", " 101", ""])
 def test_attack_09_bad_student_id(stores, bad_id):
     with pytest.raises(ValueError, match="student_id"):
         save_plan(bad_id, "# plan", ["DRV-01"], **stores)

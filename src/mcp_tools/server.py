@@ -144,6 +144,8 @@ def save_plan(
 ) -> dict[str, Any]:
     """Save a student's plan. Needs an APPROVED approval_id for this exact plan.
 
+    student_id must be a whole number from 1 to 1000, given as text (e.g. "101").
+
     Without approval_id a PENDING request is created and its id returned.
     Stop and tell the user to approve it in the UI, then call again with the
     same student_id, plan_markdown and citations plus the approval_id.

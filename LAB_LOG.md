@@ -25,3 +25,8 @@
 ## Day 22
 - Did: README with diagram and 10 attack tests.
 - To do: record the progress video.
+
+## Day 23
+- Did: Ask now answers drive questions (companies, dates, pay, rounds, eligibility) from the drive list with DRV citations; added 3 common-topic policies (registration, dress code, training); drives show base pay, CTC, job description and selection criteria; student IDs must be 1-1000; new UI.
+- Eval: 33/35 (94%). EV-26 replaced (drive data now exists), 5 cases added.
+- Next: split multi-part questions into sub-queries.

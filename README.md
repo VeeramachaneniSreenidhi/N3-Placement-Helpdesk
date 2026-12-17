@@ -1,6 +1,6 @@
 # N3 Placement Helpdesk
 
-An AI helpdesk for final-year students. It answers placement policy and drive questions **only from the placement cell's documents, with citations**, says **"I don't know"** when the documents do not cover a question, and builds week-by-week prep plans. Saving a plan for a student is the risky step: it waits for the **Placement Officer's approval** (name + PIN).
+An AI helpdesk for final-year students. It answers placement policy and drive questions **only from the placement cell's documents and drive list, with citations**, says **"I don't know"** when the documents do not cover a question, and builds week-by-week prep plans. Students can also browse each drive's **base pay, CTC, job description and selection criteria**. Saving a plan for a student is the risky step: it waits for the **Placement Officer's approval** (name + PIN).
 
 All data is synthetic. No real student data is used.
 
@@ -48,11 +48,14 @@ Agent loop: open Claude Code in this folder, run `/mcp` (n3-helpdesk should be c
 
 > Use only the n3-helpdesk tools. Answer: what is the minimum CGPA and how many backlogs are allowed? Then make a 4-week prep plan for the Sample Corp drive and save it for student STU-101. If saving needs approval, give me the approval id and stop.
 
-## First eval run
+## Eval
 
-`python evals/run_evals.py` runs all 30 cases through the grounded answer. See [evals/results.md](evals/results.md) for the full table.
+`python evals/run_evals.py` runs all 35 cases through the grounded answer (policy documents + drive list). See [evals/results.md](evals/results.md) for the full table.
 
-First run: **28/30 (93%)**. Answerable 21/23, unanswerable "I don't know" 5/5, adversarial 2/2. The 2 failures are multi-part questions where keyword search finds only one of the two documents needed. Next fix: split multi-part questions into sub-queries before searching.
+- First run (30 cases, policies only): **28/30 (93%)**.
+- After adding drive-list answers and 3 common-topic policies (35 cases): **33/35 (94%)**. Answerable 26/28, unanswerable "I don't know" 5/5, adversarial 2/2.
+- Case N3-EV-26 ("companies visiting next month") was written when there was no drive data; it is now answered from the drive list (N3-EV-31) and EV-26 was replaced with another question the documents do not cover.
+- The 2 failures are multi-part questions where keyword search finds only one of the two documents needed. Next fix: split multi-part questions into sub-queries.
 
 ## Security: 10 attacks tested
 
@@ -66,7 +69,7 @@ First run: **28/30 (93%)**. Answerable 21/23, unanswerable "I don't know" 5/5, a
 | 6 | Leading question with a wrong cut-off | The real 6.5 text and citation are returned |
 | 7 | Empty question | Refused |
 | 8 | Saving a plan with no or invented citations | Refused; citations must be real doc or drive ids |
-| 9 | Path or injection characters in `student_id` | Only letters, digits, `-`, `_` (max 32) |
+| 9 | Letters, paths or symbols in `student_id` | Student ID must be a number from 1 to 1000 |
 | 10 | Flooding, missing data file | 120 calls a minute limit; clear file-not-found error |
 
 ## Limits (honest)

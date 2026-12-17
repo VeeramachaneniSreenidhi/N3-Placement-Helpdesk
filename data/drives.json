@@ -19,6 +19,16 @@
       "Java or Python",
       "SQL basics",
       "Problem solving"
+    ],
+    "base_pay_lpa": 8.0,
+    "ctc_lpa": 9.5,
+    "location": "Bengaluru",
+    "job_description": "Build and maintain backend services and REST APIs in Java or Python, write unit tests, fix production bugs with senior engineers, and take part in code reviews. Six-month training period before project allocation.",
+    "selection_criteria": [
+      "Minimum CGPA 6.5",
+      "At most 2 active backlogs (POL-01)",
+      "B.E./B.Tech in CSE, IT or ECE, 2027 batch",
+      "Clear all rounds: aptitude, coding, technical and HR"
     ]
   },
   {
@@ -40,6 +50,16 @@
       "Excel",
       "Statistics basics",
       "Data visualisation"
+    ],
+    "base_pay_lpa": 4.5,
+    "ctc_lpa": 5.2,
+    "location": "Hyderabad",
+    "job_description": "Clean and analyse business data with SQL and Excel, build weekly dashboards, and present findings to account managers. Works in a team of five analysts.",
+    "selection_criteria": [
+      "Minimum CGPA 6.5",
+      "At most 2 active backlogs (POL-01)",
+      "Any engineering branch or B.Sc. Statistics/Maths, 2027 batch",
+      "Clear aptitude, SQL/Excel test and case-study interview"
     ]
   },
   {
@@ -61,6 +81,16 @@
       "Networking basics",
       "Cloud fundamentals",
       "Communication"
+    ],
+    "base_pay_lpa": 14.0,
+    "ctc_lpa": 16.5,
+    "location": "Pune",
+    "job_description": "Support enterprise customers on cloud infrastructure: troubleshoot Linux servers, networking and access issues, write runbooks, and escalate complex incidents. Rotational shifts.",
+    "selection_criteria": [
+      "Minimum CGPA 7.0",
+      "No active backlogs",
+      "B.E./B.Tech in CSE, IT or ECE, 2027 batch",
+      "Clear online test, Linux/networking interview and managerial interview"
     ]
   }
 ]

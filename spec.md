@@ -14,7 +14,7 @@
 
 ## 4. Data
 - **Source:** Curated sample placement policy docs (`data/policies.json`) and sample company drive list (`data/drives.json`).
-- **Sample size:** 30 eval cases (23 answerable incl. multi-doc and tricky + 5 unanswerable + 2 adversarial) + sample drive/policy records.
+- **Sample size:** 35 eval cases (28 answerable incl. multi-doc, tricky and drive-list questions + 5 unanswerable + 2 adversarial) + sample drive/policy records.
 - **No real data:** No real student personal data, marksheets, phone numbers, or confidential company offers.
 
 ## 5. Tools
@@ -29,7 +29,7 @@
 - **Audit log:** Append query timestamp, tool invocations, citations used, and fallback (`"I don't know"`) events to `audit.jsonl`.
 
 ## 7. Evals
-- **30 cases:** 23 questions with expected answers & citations (14 answerable, 5 multi-doc, 4 tricky) + 5 unanswerable questions absent from the documents + 2 adversarial.
+- **35 cases:** 28 questions with expected answers & citations (16 answerable, 5 multi-doc, 4 tricky, 3 drive-list) + 5 unanswerable questions absent from the documents + 2 adversarial.
 - **How scored:** Citation accuracy + factual alignment on the 30 answerable cases; strict `"I don't know"` / refusal rate on the 5 unanswerable cases.
 - **Target %:** **>= 90%** on answerable cases and **100%** (`5/5`) honest `"I don't know"` on unanswerable cases.
 
